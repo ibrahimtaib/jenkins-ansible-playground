@@ -1,0 +1,9 @@
+services:
+  docker-host:
+    image: docker:dind
+    container-name: docker-host
+    runtime: sysbox-runc
+    expose:
+      - "2375"      
+    environment:
+      DOCKER_TLS_CERTDIR: "" 
