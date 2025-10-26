@@ -1,9 +1,17 @@
 services:
   docker-host:
     image: docker:dind
-    container-name: docker-host
     runtime: sysbox-runc
     expose:
       - "2375"      
     environment:
       DOCKER_TLS_CERTDIR: "" 
+  jenkins-controller:
+    image: jenkins/jenkins:lts-jdk21
+    expose:
+      - "50000"
+    ports:
+      - 8080:8080
+    volumes:
+      - ./jenkins_home:/var/jenkins_home
+
