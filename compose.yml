@@ -6,12 +6,24 @@ services:
       - "2375"      
     environment:
       DOCKER_TLS_CERTDIR: "" 
+    networks:
+      - jenkins-docker
   jenkins-controller:
     image: jenkins/jenkins:lts-jdk21
+    environment:
+      DOCKER_HOST: "docker-host"
     expose:
       - "50000"
     ports:
       - 8080:8080
     volumes:
       - ./jenkins_home:/var/jenkins_home
+    networks:
+      - jenkins-docker
+      - default-bridge
+networks:
+  jenkins-docker:
+    driver: bridge
+    internal: true
+  default-bridge:
 
